@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tu Plata en 5 Años — PlazaBrokers</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #F5B731;
+    --gold-light: #FFD76E;
+    --dark: #0D0D0D;
+    --dark-card: #161616;
+    --dark-card-alt: #1C1C1C;
+    --red: #E84545;
+    --red-soft: #FF6B6B;
+    --green: #2ECC71;
+    --green-soft: #6EE7A0;
+    --blue: #3B82F6;
+    --white: #F5F5F5;
+    --gray: #888;
+    --gray-light: #AAA;
+    --border: #2A2A2A;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 48px 0 32px;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+
+  .brand {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 28px;
+    line-height: 1.15;
+    margin-bottom: 14px;
+    color: var(--white);
+  }
+
+  .hero h1 span {
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero p {
+    font-size: 14px;
+    color: var(--gray-light);
+    line-height: 1.6;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 32px 0;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  /* ── INPUT AREA ── */
+  .input-card {
+    background: var(--dark-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 12px;
+  }
+
+  .input-card label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-light);
+    margin-bottom: 10px;
+  }
+
+  .amount-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 16px;
+    min-height: 44px;
+  }
+
+  .amount-display .currency {
+    font-size: 18px;
+    color: var(--gray);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    vertical-align: super;
+    margin-right: 4px;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--border);
+    outline: none;
+    margin: 8px 0;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--gold);
+    cursor: pointer;
+    box-shadow: 0 0 16px rgba(245,183,49,0.4);
+    transition: box-shadow 0.2s;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    box-shadow: 0 0 24px rgba(245,183,49,0.6);
+  }
+
+  .range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--gray);
+    margin-top: 4px;
+  }
+
+  /* ── TOGGLE ── */
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--dark-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    cursor: pointer;
+    transition: border-color 0.3s;
+  }
+
+  .toggle-row:hover {
+    border-color: var(--gold);
+  }
+
+  .toggle-row .toggle-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .toggle-row .toggle-sub {
+    font-size: 11px;
+    color: var(--gray);
+    margin-top: 2px;
+  }
+
+  .toggle-switch {
+    width: 44px;
+    height: 24px;
+    background: var(--border);
+    border-radius: 12px;
+    position: relative;
+    transition: background 0.3s;
+    flex-shrink: 0;
+    margin-left: 16px;
+  }
+
+  .toggle-switch.active {
+    background: var(--gold);
+  }
+
+  .toggle-switch::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+    transition: transform 0.3s;
+  }
+
+  .toggle-switch.active::after {
+    transform: translateX(20px);
+  }
+
+  /* ── COMPARISON CARDS ── */
+  .comparison {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .path-card {
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .path-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    pointer-events: none;
+  }
+
+  .path-bank {
+    background: linear-gradient(135deg, #1a1010 0%, #1C1C1C 100%);
+    border: 1px solid #3a2020;
+  }
+
+  .path-depto {
+    background: linear-gradient(135deg, #0f1a10 0%, #1C1C1C 100%);
+    border: 1px solid #1a3a1a;
+  }
+
+  .path-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 14px;
+  }
+
+  .path-bank .path-icon {
+    background: rgba(232,69,69,0.12);
+  }
+
+  .path-depto .path-icon {
+    background: rgba(46,204,113,0.12);
+  }
+
+  .path-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+  }
+
+  .path-bank .path-title { color: var(--red-soft); }
+  .path-depto .path-title { color: var(--green-soft); }
+
+  .path-subtitle {
+    font-size: 13px;
+    color: var(--gray-light);
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .result-row:last-child {
+    border-bottom: none;
+    padding-top: 14px;
+    margin-top: 4px;
+  }
+
+  .result-label {
+    font-size: 12px;
+    color: var(--gray);
+    max-width: 55%;
+  }
+
+  .result-value {
+    font-size: 14px;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .result-value.negative { color: var(--red-soft); }
+  .result-value.positive { color: var(--green-soft); }
+  .result-value.neutral { color: var(--white); }
+
+  .total-row .result-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .total-row .result-value {
+    font-size: 20px;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* ── DIFFERENCE BANNER ── */
+  .diff-banner {
+    background: linear-gradient(135deg, var(--gold) 0%, #D4A017 100%);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .diff-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .diff-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.5);
+    font-weight: 700;
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .diff-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--dark);
+    position: relative;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .diff-sub {
+    font-size: 13px;
+    color: rgba(0,0,0,0.6);
+    font-weight: 600;
+    position: relative;
+  }
+
+  /* ── TIMELINE BARS ── */
+  .timeline {
+    margin-bottom: 32px;
+  }
+
+  .timeline h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .year-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .year-label {
+    font-size: 11px;
+    color: var(--gray);
+    width: 50px;
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+
+  .bar-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .bar {
+    height: 14px;
+    border-radius: 4px;
+    min-width: 4px;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+
+  .bar-bank {
+    background: linear-gradient(90deg, var(--red) 0%, var(--red-soft) 100%);
+    opacity: 0.7;
+  }
+
+  .bar-depto {
+    background: linear-gradient(90deg, var(--green) 0%, var(--green-soft) 100%);
+  }
+
+  .bar-value {
+    position: absolute;
+    right: -4px;
+    top: 50%;
+    transform: translate(100%, -50%);
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+    padding-left: 6px;
+  }
+
+  .bar-bank .bar-value { color: var(--red-soft); }
+  .bar-depto .bar-value { color: var(--green-soft); }
+
+  /* ── INSIGHT ── */
+  .insight {
+    background: var(--dark-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 12px 12px 0;
+    padding: 20px 20px 20px 22px;
+    margin-bottom: 32px;
+  }
+
+  .insight p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--gray-light);
+  }
+
+  .insight strong {
+    color: var(--white);
+  }
+
+  .insight .highlight {
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    text-align: center;
+    padding: 32px 0 48px;
+    border-top: 1px solid var(--border);
+  }
+
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .cta-section h2 span {
+    color: var(--gold);
+  }
+
+  .cta-section p {
+    font-size: 13px;
+    color: var(--gray-light);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 16px 32px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px rgba(245,183,49,0.25);
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(245,183,49,0.4);
+  }
+
+  .cta-keyword {
+    display: block;
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--gray);
+  }
+
+  .cta-keyword strong {
+    color: var(--gold);
+    font-size: 16px;
+  }
+
+  .author-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--gray);
+  }
+
+  .author-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--dark);
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* ── DISCLAIMER ── */
+  .disclaimer {
+    font-size: 10px;
+    color: #555;
+    text-align: center;
+    padding: 0 20px 32px;
+    line-height: 1.5;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-in {
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .delay-1 { animation-delay: 0.1s; opacity: 0; }
+  .delay-2 { animation-delay: 0.2s; opacity: 0; }
+  .delay-3 { animation-delay: 0.3s; opacity: 0; }
+  .delay-4 { animation-delay: 0.4s; opacity: 0; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero animate-in">
+    <div class="brand">PlazaBrokers</div>
+    <h1>Tu plata en 5 años:<span>¿En el banco o en un depto?</span></h1>
+    <p>Mira qué pasa con tu ahorro si lo dejas quieto vs. si lo usas como pie de un departamento de inversión en Concepción.</p>
+  </div>
+
+  <!-- INPUT -->
+  <div class="section animate-in delay-1">
+    <div class="section-label">01 — Tu ahorro disponible</div>
+    <div class="input-card">
+      <label>¿Cuánto tienes ahorrado hoy?</label>
+      <div class="amount-display">
+        <span class="currency">$</span><span id="amountText">18.000.000</span>
+      </div>
+      <input type="range" id="savingsSlider" min="8000000" max="30000000" step="1000000" value="18000000">
+      <div class="range-labels">
+        <span>$8M</span>
+        <span>$30M</span>
+      </div>
+    </div>
+
+    <div class="toggle-row" id="bonoPieToggle">
+      <div>
+        <div class="toggle-text">Proyecto con bono pie</div>
+        <div class="toggle-sub">El pie baja al 10% del valor del depto</div>
+      </div>
+      <div class="toggle-switch" id="bonoPieSwitch"></div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="section animate-in delay-2">
+    <div class="section-label">02 — El comparativo a 5 años</div>
+
+    <div class="comparison">
+
+      <!-- BANK PATH -->
+      <div class="path-card path-bank">
+        <div class="path-icon">🏦</div>
+        <div class="path-title">Camino A: En el banco</div>
+        <div class="path-subtitle">Tu plata "segura" en la cuenta, ganando poco y perdiendo poder contra la inflación.</div>
+
+        <div class="result-row">
+          <span class="result-label">Ahorro inicial</span>
+          <span class="result-value neutral" id="bankStart">$18.000.000</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Rentabilidad cuenta (~2% anual)</span>
+          <span class="result-value neutral" id="bankInterest">+$1.873.000</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Inflación acumulada (~4,5% anual)</span>
+          <span class="result-value negative" id="bankInflation">-$4.492.000</span>
+        </div>
+        <div class="result-row total-row">
+          <span class="result-label">Valor real en 5 años</span>
+          <span class="result-value negative" id="bankTotal">$15.381.000</span>
+        </div>
+      </div>
+
+      <!-- DEPTO PATH -->
+      <div class="path-card path-depto">
+        <div class="path-icon">🏢</div>
+        <div class="path-title">Camino B: En un depto</div>
+        <div class="path-subtitle">Tu ahorro como pie de un departamento de inversión en Concepción, arrendado desde el día 1.</div>
+
+        <div class="result-row">
+          <span class="result-label">Valor depto comprado</span>
+          <span class="result-value neutral" id="deptoValue">$93.750.000</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Plusvalía 5 años (~9% anual Concepción)</span>
+          <span class="result-value positive" id="deptoPlusv">+$50.547.000</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Arriendo neto acumulado (arriendo – dividendo)</span>
+          <span class="result-value positive" id="deptoFlow">+$1.200.000</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Amortización del crédito (lo que otro pagó por ti)</span>
+          <span class="result-value positive" id="deptoAmort">+$5.375.000</span>
+        </div>
+        <div class="result-row total-row">
+          <span class="result-label">Patrimonio generado en 5 años</span>
+          <span class="result-value positive" id="deptoTotal">+$57.122.000</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- DIFF BANNER -->
+    <div class="diff-banner">
+      <div class="diff-label">Diferencia en 5 años</div>
+      <div class="diff-amount" id="diffAmount">+$41.741.000</div>
+      <div class="diff-sub">Dejar tu plata quieta te cuesta <strong>eso</strong></div>
+    </div>
+  </div>
+
+  <!-- VISUAL TIMELINE -->
+  <div class="section animate-in delay-3">
+    <div class="section-label">03 — Año a año</div>
+    <div class="timeline">
+      <h3>Patrimonio generado cada año</h3>
+      <div id="timelineBars"></div>
+    </div>
+  </div>
+
+  <!-- INSIGHT -->
+  <div class="insight animate-in delay-3">
+    <p>
+      En Concepción, la plusvalía promedio ha sido de <span class="highlight">~9-10% anual</span> en los últimos 12 años. Con 70.000+ estudiantes y una ocupación del 95%, los arriendos son estables y la vacancia mínima. <strong>No hacer nada también es una decisión — y muchas veces, es la más cara.</strong>
+    </p>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section animate-in delay-4">
+    <h2>¿Listo para ver <span>tu caso real?</span></h2>
+    <p>Cada situación es distinta. Si quieres saber exactamente cuánto podrías generar con tu perfil, Andrés te ayuda personalmente.</p>
+
+    <a href="https://ig.me/m/andresplaza.cl" target="_blank" class="cta-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      Hablar con Andrés
+    </a>
+
+    <span class="cta-keyword">Escríbele <strong>DEPA</strong> por Instagram</span>
+
+    <div class="author-row">
+      <div class="author-dot">AP</div>
+      <span>@andresplaza.cl · +10 propiedades en arriendo en Concepción</span>
+    </div>
+  </div>
+
+</div>
+
+<div class="disclaimer">
+  *Simulación ilustrativa con supuestos: plusvalía 9% anual, inflación 4.5%, tasa cuenta ahorro 2%, tasa hipotecaria 3.5%, arriendo promedio variable según tipo. No constituye asesoría financiera. Resultados reales pueden variar.
+</div>
+
+<script>
+const slider = document.getElementById('savingsSlider');
+const amountText = document.getElementById('amountText');
+const bonoPieToggle = document.getElementById('bonoPieToggle');
+const bonoPieSwitch = document.getElementById('bonoPieSwitch');
+
+let bonoPie = false;
+
+// Format CLP
+function fmt(n) {
+  const sign = n < 0 ? '-' : (n > 0 ? '+' : '');
+  const abs = Math.abs(Math.round(n));
+  return (n > 0 && arguments[1] ? sign : '') + '$' + abs.toLocaleString('es-CL');
+}
+
+function fmtPlain(n) {
+  return '$' + Math.round(n).toLocaleString('es-CL');
+}
+
+function fmtSigned(n) {
+  const sign = n >= 0 ? '+' : '-';
+  return sign + '$' + Math.abs(Math.round(n)).toLocaleString('es-CL');
+}
+
+// CALCULATIONS
+function calculate() {
+  const savings = parseInt(slider.value);
+  const piePercent = bonoPie ? 0.10 : 0.20;
+
+  // Depto value based on savings as pie
+  const deptoValue = savings / piePercent;
+  const creditAmount = deptoValue - savings;
+
+  // Bank path
+  const bankRate = 0.02;
+  const inflationRate = 0.045;
+  let bankNominal = savings;
+  for (let i = 0; i < 5; i++) bankNominal *= (1 + bankRate);
+  const bankInterest = bankNominal - savings;
+  
+  let inflationFactor = 1;
+  for (let i = 0; i < 5; i++) inflationFactor *= (1 + inflationRate);
+  const bankReal = bankNominal / inflationFactor;
+  const bankInflationLoss = bankReal - bankNominal;
+  const bankTotalReal = bankReal;
+
+  // Depto path
+  const plusvRate = 0.09;
+  let deptoFuture = deptoValue;
+  for (let i = 0; i < 5; i++) deptoFuture *= (1 + plusvRate);
+  const plusvGain = deptoFuture - deptoValue;
+
+  // Arriendo vs dividendo (monthly)
+  // Scale arriendo and dividendo with depto value
+  // Base: depto ~94M → arriendo ~450k, dividendo ~430k
+  const baseDeptoVal = 93750000;
+  const ratio = deptoValue / baseDeptoVal;
+  const monthlyArriendo = 450000 * ratio;
+  const monthlyDividendo = 430000 * ratio;
+  const monthlyNet = monthlyArriendo - monthlyDividendo;
+  const totalFlowNet = monthlyNet * 60; // 5 years
+
+  // Amortización (~2.15M per year for base depto, scales)
+  const yearlyAmort = 2150000 * ratio;
+  const totalAmort = yearlyAmort * 5;
+
+  // Total patrimonio generado by depto
+  const deptoPatrimonio = plusvGain + totalFlowNet + totalAmort;
+
+  // Difference
+  const diff = deptoPatrimonio - (bankTotalReal - savings);
+
+  // Update UI
+  amountText.textContent = Math.round(savings / 1000000).toLocaleString('es-CL') + '.000.000';
+
+  document.getElementById('bankStart').textContent = fmtPlain(savings);
+  document.getElementById('bankInterest').textContent = fmtSigned(bankInterest);
+  document.getElementById('bankInflation').textContent = fmtSigned(bankInflationLoss);
+  document.getElementById('bankTotal').textContent = fmtPlain(bankTotalReal);
+
+  document.getElementById('deptoValue').textContent = fmtPlain(deptoValue);
+  document.getElementById('deptoPlusv').textContent = fmtSigned(plusvGain);
+  document.getElementById('deptoFlow').textContent = fmtSigned(totalFlowNet);
+  document.getElementById('deptoAmort').textContent = fmtSigned(totalAmort);
+  document.getElementById('deptoTotal').textContent = fmtSigned(deptoPatrimonio);
+
+  document.getElementById('diffAmount').textContent = fmtSigned(diff);
+
+  // Timeline bars
+  renderTimeline(savings, deptoValue, ratio, bankRate, inflationRate, plusvRate, monthlyNet, yearlyAmort);
+}
+
+function renderTimeline(savings, deptoValue, ratio, bankRate, inflRate, plusvRate, monthlyNet, yearlyAmort) {
+  const container = document.getElementById('timelineBars');
+  container.innerHTML = '';
+
+  let bankCum = savings;
+  let inflFactor = 1;
+  const years = [];
+
+  for (let y = 1; y <= 5; y++) {
+    bankCum *= (1 + bankRate);
+    inflFactor *= (1 + inflRate);
+    const bankReal = bankCum / inflFactor;
+    const bankPatrimonio = bankReal - savings; // can be negative
+
+    let deptoVal = deptoValue;
+    for (let i = 0; i < y; i++) deptoVal *= (1 + plusvRate);
+    const plusv = deptoVal - deptoValue;
+    const flow = monthlyNet * 12 * y;
+    const amort = yearlyAmort * y;
+    const deptoPatrimonio = plusv + flow + amort;
+
+    years.push({ year: y, bank: bankPatrimonio, depto: deptoPatrimonio });
+  }
+
+  const maxVal = Math.max(...years.map(y => y.depto));
+
+  years.forEach(y => {
+    const row = document.createElement('div');
+    row.className = 'year-row';
+
+    const bankWidth = Math.max(2, Math.abs(y.bank) / maxVal * 100);
+    const deptoWidth = Math.max(2, y.depto / maxVal * 100);
+
+    row.innerHTML = `
+      <div class="year-label">Año ${y.year}</div>
+      <div class="bar-container">
+        <div class="bar bar-bank" style="width: ${bankWidth}%">
+          <span class="bar-value">${y.bank < 0 ? '' : '+'}${Math.round(y.bank/1000000)}M</span>
+        </div>
+        <div class="bar bar-depto" style="width: ${deptoWidth}%">
+          <span class="bar-value">+${Math.round(y.depto/1000000)}M</span>
+        </div>
+      </div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+// Events
+slider.addEventListener('input', calculate);
+
+bonoPieToggle.addEventListener('click', () => {
+  bonoPie = !bonoPie;
+  bonoPieSwitch.classList.toggle('active', bonoPie);
+  calculate();
+});
+
+// Init
+calculate();
+</script>
+
+</body>
+</html>
